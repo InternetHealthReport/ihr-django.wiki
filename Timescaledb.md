@@ -1,3 +1,7 @@
+## Installation
+Currently working on arch AUR package: https://aur.archlinux.org/packages/timescaledb/
+
+## Creating timescaledb hypertables
 Large tables are maintained with timescaledb extension:
 - Create model and migrate as usual with django manage.py
 - Then copy the structure of the table but not the indexes: 
