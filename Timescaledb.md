@@ -17,3 +17,8 @@ INSERT INTO ihr_delay_alarms_new  SELECT * FROM ihr_delay_alarms;
 ```sql
 CREATE INDEX ON ihr_delay_alarms_new (asn_id, timebin DESC);
 ```
+- Rename tables:
+```sql
+ALTER TABLE ihr_delay_alarms RENAME TO ihr_delay_alarms_old;
+ALTER TABLE ihr_delay_alarms_new RENAME TO ihr_delay_alarms;
+```
