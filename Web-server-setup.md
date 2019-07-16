@@ -11,14 +11,12 @@ The name should be different than the one in 000-default.conf
 ## robots.txt
 Add the following in /var/www/html/robots.txt:
 
-'''
-User-agent: *
-Disallow: /cgi-bin/
-Disallow: /ihr/api/
-Disallow: /ihr/data/
-Disallow: /ihr/*/asn/$
-Disallow: /ihr/*/asn/*
+    User-agent: *
+    Disallow: /cgi-bin/
+    Disallow: /ihr/api/
+    Disallow: /ihr/data/
+    Disallow: /ihr/*/asn/$
+    Disallow: /ihr/*/asn/*
 
-User-agent: BUbiNG
-Disallow: /
-'''
+    User-agent: BUbiNG
+    Disallow: /
