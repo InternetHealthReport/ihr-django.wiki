@@ -1,0 +1,1 @@
+Text for the API documentation is automatically retrieve from models, serializer, and filter fields' help_text, as well as the docstring of API class views.
