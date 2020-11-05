@@ -12,10 +12,15 @@ CREATE TABLE ihr_delay_alarms_new (LIKE ihr_delay_alarms INCLUDING DEFAULTS INCL
 ```sql
 ALTER TABLE ihr_delay_alarms_new SET TABLESPACE nas0_slow_tablespace ;
 ```
+- For big tables,change the id type to bigint:
+```
+ALTER TABLE project ALTER COLUMN id TYPE BIGINT;
+```
 - Create the hypertable and insert data in it:
 ```sql
 SELECT create_hypertable('ihr_delay_alarms_new', 'timebin', chunk_time_interval => interval '7 day');
 INSERT INTO ihr_delay_alarms_new  SELECT * FROM ihr_delay_alarms;
+
 ```
 - Create necessary indexes:
 ```sql
