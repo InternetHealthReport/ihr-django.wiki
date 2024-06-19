@@ -161,6 +161,7 @@ CREATE INDEX ON ihr_forwarding_alarms (timebin DESC);
 
 CREATE INDEX ON ihr_hegemony (asn_id, timebin DESC);
 CREATE INDEX ON ihr_hegemony (originasn_id, timebin DESC);
+CREATE INDEX ON ihr_hegemony (asn_id, originasn_id, timebin DESC);
 
 CREATE INDEX ON ihr_hegemonycone (asn_id, timebin DESC);
 
