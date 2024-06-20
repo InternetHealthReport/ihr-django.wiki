@@ -185,6 +185,8 @@ CREATE INDEX ON ihr_metis_atlas_selection (metric, rank, timebin);
 
 CREATE INDEX ON ihr_tr_hegemony (dependency_id, timebin DESC);
 CREATE INDEX ON ihr_tr_hegemony (origin_id, timebin DESC);
+
+CREATE INDEX ON ihr_atlas_location (af, name, type);
 ```
 
 7. Create ssh keys and add public key to ihr-archive and github
