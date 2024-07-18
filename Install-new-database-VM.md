@@ -84,6 +84,11 @@ ALTER TABLE ihr_metis_atlas_deployment ALTER COLUMN id SET DATA TYPE bigint;
 ALTER TABLE ihr_metis_atlas_selection ALTER COLUMN id SET DATA TYPE bigint;
 ALTER TABLE ihr_tr_hegemony ALTER COLUMN id SET DATA TYPE bigint;
 ```
+The corresponding sequences should also be converted with commands like:
+```
+ALTER SEQUENCE ihr_hegemony_id_seq AS BIGINT;
+```
+
 - rename django tables:
 ```
 ALTER TABLE ihr_atlas_delay RENAME TO ihr_atlas_delay_old;
