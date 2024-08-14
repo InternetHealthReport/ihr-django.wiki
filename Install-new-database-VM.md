@@ -193,9 +193,32 @@ CREATE INDEX ON ihr_tr_hegemony (origin_id, timebin DESC);
 
 CREATE INDEX ON ihr_atlas_location (af, name, type);
 ```
-
-7. Create ssh keys and add public key to ihr-archive and github
-8. postgres config:
+7. Set timescaledb compression on certain tables:
+```
+ALTER TABLE ihr_hegemonycone 
+SET (
+        timescaledb.compress, 
+        timescaledb.compress_segmentby='af,asn_id', 
+        timescaledb.compress_orderby='timebin'
+);
+ALTER TABLE ihr_hegemony
+SET (
+        timescaledb.compress, 
+        timescaledb.compress_segmentby='af,originasn_id,asn_id', 
+        timescaledb.compress_orderby='timebin'
+);
+ALTER TABLE ihr_atlas_delay
+SET (
+        timescaledb.compress, 
+        timescaledb.compress_segmentby='startpoint_id,endpoint_id', 
+        timescaledb.compress_orderby='timebin'
+);
+SELECT add_compression_policy('ihr_hegemony', INTERVAL '7 days');
+SELECT add_compression_policy('ihr_atlas_delay', INTERVAL '7 days');
+SELECT add_compression_policy('ihr_hegemonycone', INTERVAL '7 days');
+```
+8. Create ssh keys and add public key to ihr-archive and github
+9. postgres config:
     - Add ihr-website and localhost to psql ACL (/etc/postgresql/16/main/pg_hba.conf). also change permission to trust for localhost:
 ```
 #docker
@@ -205,7 +228,7 @@ host    all             all             127.0.0.1/32            trust
 ```
 - Make postgres listen on all interfaces (/etc/postgresql/16/main/postgresql.conf)
 
-9. Clone required repositories and librairies
+10. Clone required repositories and librairies
 ```
     mkdir -p /home/romain/Projects/perso
     cd /home/romain/Projects/perso
@@ -218,15 +241,15 @@ host    all             all             127.0.0.1/32            trust
     pipx install rov
     sudo apt install python3-psycopg2
 ```
-10. Install docker and run post-installation: https://docs.docker.com/engine/install/ubuntu/
+11. Install docker and run post-installation: https://docs.docker.com/engine/install/ubuntu/
 
-11. Optional: run a test:
+12. Optional: run a test:
 ```
 docker run --rm --name ihr_hegemony_sink_4   -e KAFKA_HOST="kafka1:9092"  --add-host=kafka1:10.0.1.12   -e DB_CONNECTION_STRING="host=ihr-db.iijlab.net dbname=ihr user=romain"   internethealthreport/psql_consumers ASHegemony.py ihr_hegemony 4
 ```
 
-12. setup cron: copy from https://github.com/InternetHealthReport/infra/blob/main/eric/crontab.txt
-13. setup permanent sinks, clone kafka-toolbox and run docker compose:
+13. setup cron: copy from https://github.com/InternetHealthReport/infra/blob/main/eric/crontab.txt
+14. setup permanent sinks, clone kafka-toolbox and run docker compose:
 ```
 git clone git@github.com:InternetHealthReport/kafka-toolbox.git
 cd kafka-toolbox/psql/consumers
