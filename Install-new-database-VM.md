@@ -213,9 +213,17 @@ SET (
         timescaledb.compress_segmentby='startpoint_id,endpoint_id', 
         timescaledb.compress_orderby='timebin'
 );
+ALTER TABLE ihr_hegemony_prefix
+SET (
+        timescaledb.compress, 
+        timescaledb.compress_segmentby='af,prefix,originasn_id', 
+        timescaledb.compress_orderby='timebin'
+);
+
 SELECT add_compression_policy('ihr_hegemony', INTERVAL '7 days');
 SELECT add_compression_policy('ihr_atlas_delay', INTERVAL '7 days');
 SELECT add_compression_policy('ihr_hegemonycone', INTERVAL '7 days');
+SELECT add_compression_policy('ihr_hegemony_prefix', INTERVAL '7 days');
 ```
 8. Create ssh keys and add public key to ihr-archive and github
 9. postgres config:
